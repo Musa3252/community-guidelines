@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Axcended — Community Guidelines</title>
+  <meta name="description" content="The official Community Guidelines for the Axcended app: rules for content and conduct, moderation policy, reporting, and account controls (deactivate/delete)." />
+  <meta name="color-scheme" content="light" />
+
+  <!-- Axcended theme (same family as the Privacy page). No JavaScript required. -->
+  <style>
+    :root{
+      --bg:#F6F4F1;            /* warm paper background */
+      --page:#FFFFFF;          /* cards/panels */
+      --text:#102A33;          /* deep teal-black text */
+      --muted:#5C6A72;         /* secondary */
+      --link:#0E4A5A;          /* teal links */
+      --border:#E6E1DA;        /* dividers */
+      --accent:#F38B1C;        /* sunrise orange */
+      --radius:12px; --shadow:0 8px 24px rgba(0,0,0,.06);
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    }
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{max-width:1100px;margin-inline:auto;padding:20px}
+
+    header.site{background:var(--page);border-bottom:1px solid var(--border)}
+    .site__inner{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .brand__logo{width:28px;height:28px;border-radius:6px;object-fit:cover;box-shadow:var(--shadow)}
+    .brand__name{font-size:16px}
+
+    .hero{margin-top:18px;background:var(--page);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .hero h1{font-size:24px;line-height:1.25;margin:0 0 6px}
+    .meta{color:var(--muted);font-size:.94rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:#fff}
+
+    .grid{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:20px}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+
+    nav.toc{align-self:start}
+    .card{background:var(--page);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .toc{padding:14px}
+    .toc h3{margin:6px 6px 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+    .toc a{display:block;padding:8px 10px;border-radius:10px;color:inherit;border:1px solid transparent}
+    .toc a:hover{background:#faf7f2;border-color:var(--border)}
+
+    main.page{padding:4px}
+    section{padding:18px 20px;margin-bottom:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--page);box-shadow:var(--shadow)}
+    section h2{margin:0 0 10px;font-size:19px}
+    p,li{color:var(--text)}
+    ul{padding-left:18px}
+
+    .note{border-left:4px solid var(--accent); padding:10px 12px; background:#FFF6EE; border-radius:8px; color:var(--text)}
+
+    footer.site{margin:34px 0 20px;color:var(--muted);text-align:center}
+    footer.site .links{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+    @media print{ header.site,nav.toc{display:none!important} body{background:#fff;color:#000} section{break-inside:avoid-page;border-color:#ddd;box-shadow:none} }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="site__inner">
+      <div class="brand" aria-label="Brand">
+       
+        <div class="brand__name">Axcended</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero card">
+      <h1>Community Guidelines</h1>
+      <div class="meta">
+        <span class="badge">Effective: <time datetime="2025-09-23">September 23, 2025</time></span>
+        <span class="badge">Last updated: September 23, 2025</span>
+      </div>
+      <p class="note">Axcended is a place to <strong>learn, play, and level up</strong>. These rules keep everyone safe and respected. They apply to all content and behavior on the Axcended app, including profiles, messages, posts, game names, and multiplayer sessions.</p>
+    </div>
+
+    <div class="grid">
+      <nav class="toc card" aria-label="Table of contents">
+        <h3>On this page</h3>
+        <a href="#principles">1. Principles</a>
+        <a href="#safety-tools">2. Safety tools & moderation</a>
+        <a href="#prohibited">3. Prohibited content</a>
+        <a href="#conduct">4. Conduct in multiplayer</a>
+        <a href="#account-controls">5. Account controls (deactivate/delete)</a>
+        <a href="#enforcement">6. Enforcement ladder</a>
+        <a href="#appeals">7. Appeals & contact</a>
+        <a href="#changes">8. Changes to these guidelines</a>
+      </nav>
+
+      <main class="page" id="main">
+        <section id="principles">
+          <h2>1. Principles</h2>
+          <ul>
+            <li><strong>Respect</strong> people’s time, attention, and identity. No harassment or discrimination.</li>
+            <li><strong>Safety first</strong> — content must be appropriate for a general audience. We strictly prohibit sexual content and exploitation.</li>
+            <li><strong>Play fair</strong> — no cheating, exploiting bugs, or using bots to gain advantage.</li>
+            <li><strong>Learn together</strong> — keep contributions helpful, accurate, and constructive.</li>
+          </ul>
+        </section>
+
+        <section id="safety-tools">
+          <h2>2. Safety tools & moderation</h2>
+          <p>We use a combination of <strong>automated filters</strong> and <strong>human review</strong> to keep Axcended safe:</p>
+          <ul>
+            <li><strong>Image safety</strong>: automated detection for nudity/sexual content; suspected violations are blocked or queued for review.</li>
+            <li><strong>Text safety</strong>: filters for hate speech, harassment, threats, and slurs; repeated or severe violations can trigger account actions.</li>
+            <li><strong>User controls</strong>: block/mute users, report content or players, and limit who can contact you.</li>
+            <li><strong>Rate limits</strong>: posting and messaging may be rate‑limited to reduce spam and abuse.</li>
+            <li><strong>Review</strong>: moderators may remove content, issue warnings, or restrict accounts when rules are broken.</li>
+          </ul>
+          <p class="note">Filters are not perfect. If something slips through, please report it. If you believe your content was removed in error, you can appeal (see below).</p>
+        </section>
+
+        <section id="prohibited">
+          <h2>3. Prohibited content</h2>
+          <ul>
+            <li><strong>Nudity & sexual content</strong>: no nudity, sexual acts, sexualized minors, fetish content, or sexually suggestive imagery. Any material involving minors is banned and may be reported to authorities.</li>
+            <li><strong>Hate speech & harassment</strong>: no slurs, dehumanizing language, or attacks based on protected characteristics (e.g., race, ethnicity, nationality, religion, gender, sexual orientation, disability). No bullying, threats, stalking, or doxxing.</li>
+            <li><strong>Violence & criminal activity</strong>: no threats of violence, incitement, or praise of violent or criminal acts; no promotion of dangerous organizations.</li>
+            <li><strong>Self‑harm & dangerous behavior</strong>: no content that promotes or instructs self‑harm, suicide, or dangerous activities.</li>
+            <li><strong>Illegal content & goods</strong>: no solicitation or distribution of illegal goods or services.</li>
+            <li><strong>Privacy violations</strong>: no posting of personal data or images without consent; no impersonation or misrepresentation.</li>
+            <li><strong>Spam & scams</strong>: no deceptive schemes, impersonation for fraud, or repetitive spammy content.</li>
+            <li><strong>Copyright & trademarks</strong>: share only content you own or have rights to use. Honor takedown requests where required by law.</li>
+          </ul>
+        </section>
+
+        <section id="conduct">
+          <h2>4. Conduct in multiplayer</h2>
+          <ul>
+            <li><strong>Fair play</strong>: do not cheat, exploit bugs, or use unauthorized automation. Respect the <em>turn timer</em> and results.</li>
+            <li><strong>Respectful communication</strong>: no harassment in chat or voice; keep team names and icons appropriate.</li>
+            <li><strong>Clean content</strong>: team icons, usernames, and uploads must follow these guidelines (no nudity, hate symbols, or offensive imagery).</li>
+            <li><strong>Reporting</strong>: you can report users or sessions that violate the rules. Repeated reports may lead to temporary or permanent restrictions after review.</li>
+          </ul>
+        </section>
+
+        <section id="account-controls">
+          <h2>5. Account controls (deactivate/delete)</h2>
+          <ul>
+            <li><strong>Deactivate</strong>: in Settings you can temporarily deactivate your account. Your profile becomes hidden and you can’t post or play until you reactivate.</li>
+            <li><strong>Delete</strong>: you can delete your account in Settings → <em>Delete account</em> (or via our web form). Deletion removes your sign‑in and begins deletion of associated content, subject to legal retention obligations.</li>
+            <li><strong>Access to rules</strong>: the Guidelines and Privacy Policy are always available in‑app and on our website.</li>
+          </ul>
+        </section>
+
+        <section id="enforcement">
+          <h2>6. Enforcement ladder</h2>
+          <p>We apply actions proportionally, considering context and history:</p>
+          <ul>
+            <li><strong>Content actions</strong>: removal of violating content, limited visibility, or age‑gating where appropriate.</li>
+            <li><strong>Account actions</strong> (progressive): warning → temporary restrictions (e.g., posting or multiplayer ban) → temporary account suspension → <strong>permanent ban</strong> for severe or repeated violations.</li>
+            <li><strong>Suggested durations</strong> (guidance, may vary by severity): 24 hours → 7 days → 30 days → permanent.</li>
+            <li><strong>Zero‑tolerance</strong>: sexual content involving minors, credible threats, or egregious hate/violence may result in immediate permanent ban and reports to authorities when required.</li>
+          </ul>
+        </section>
+
+        <section id="appeals">
+          <h2>7. Appeals & contact</h2>
+          <p>If you believe we made a mistake, you may appeal a moderation decision by contacting us. Include your username, the content URL or description, and why you believe the decision should be reversed.</p>
+          <p>Contact: <a href="mailto:axcended1@gmail.com">axcended1@gmail.com</a></p>
+        </section>
+
+        <section id="changes">
+          <h2>8. Changes to these guidelines</h2>
+          <p>We may update these rules to reflect new features, safety practices, or legal requirements. We will post updates here and revise the effective date above.</p>
+          <p>For how we collect and use data, see our <a href="/privacy.html">Privacy Policy</a>.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site">
+      <div>© 2025 Axcended. All rights reserved.</div>
+      <div class="links">
+        <a href="#principles">Back to top</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
