@@ -4,238 +4,458 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Axcended — Community Guidelines</title>
-  <meta name="description" content="Official Community Guidelines for the Axcended app: content & conduct rules, moderation, reporting, and account controls." />
+  <meta name="description" content="Community Guidelines for the Axcended learning and mentorship app: rules for content, behaviour, safety, and reporting." />
   <meta name="color-scheme" content="light" />
 
-  <!-- Professional, accessible, mobile-first design. No external libraries. No emojis. -->
+  <!-- Same font as Privacy Policy -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    :root{
-      /* Palette */
-      --bg:#F6F4F1;            /* warm paper */
-      --page:#FFFFFF;          /* cards/panels */
-      --text:#0F1F24;          /* deep teal-black */
-      --muted:#5C6A72;         /* secondary */
-      --link:#0E4A5A;          /* teal links */
-      --link-hover:#0c3d4a;
-      --border:#E6E1DA;        /* dividers */
-      --accent:#F38B1C;        /* sunrise orange */
-      --success:#0E7C66;
-
-      /* Layout & radii */
-      --radius:12px; 
-      --radius-lg:14px;
-      --shadow:0 8px 24px rgba(0,0,0,.06);
-      --wrap:1100px;           /* page max width */
-      --content:780px;         /* article max width */
-
-      /* Type scale */
-      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
-      --fs-body:16px;
-      --lh:1.7;
+    :root {
+      --nav-bg: #111827;      
+      --nav-text: #F9FAFB;
+      --bg: #F3F4F6;           
+      --page: #FFFFFF;
+      --text: #111827;
+      --muted: #6B7280;
+      --accent: #22A6F2;      
+      --border: #E5E7EB;
+      --max-width: 840px;
     }
 
-    /* Base */
-    html,body{height:100%}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh);-webkit-font-smoothing:antialiased}
-    *{box-sizing:border-box}
-    a{color:var(--link);text-decoration:none}
-    a:hover{color:var(--link-hover);text-decoration:underline}
-    a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+    * { box-sizing: border-box; }
 
-    .wrap{max-width:var(--wrap);margin-inline:auto;padding:20px}
+    body {
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-    /* Header */
-    header.site{background:var(--page);border-bottom:1px solid var(--border)}
-    .site__inner{max-width:var(--wrap);margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
-    .brand__name{font-size:16px}
+    a {
+      color: #2563EB;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
 
-    /* Hero */
-    .hero{margin-top:18px;background:var(--page);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:20px}
-    .hero h1{font-size:clamp(24px,3.2vw,34px);line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
-    .meta{color:var(--muted);font-size:.94rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;white-space:nowrap}
-    .note{border-left:4px solid var(--accent); padding:12px 14px; background:#FFF6EE; border-radius:10px; color:var(--text); margin-top:12px}
+    a:hover,
+    a:focus-visible {
+      text-decoration-thickness: 2px;
+    }
 
-    /* Layout */
-    .grid{display:grid;grid-template-columns:280px 1fr;gap:20px;margin-top:20px}
-    @media (max-width: 1024px){ .grid{grid-template-columns:1fr} }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
 
-    /* TOC */
-    nav.toc{align-self:start;position:sticky;top:16px}
-    .card{background:var(--page);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .toc{padding:14px}
-    .toc h3{margin:6px 8px 12px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-    .toc a{display:block;padding:10px 12px;border-radius:10px;color:inherit;border:1px solid transparent}
-    .toc a:hover{background:#faf7f2;border-color:var(--border)}
-    .toc a.active{background:#FFF2E5;border-color:#ffd7b0}
+    .skip-link:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0.5rem 0.75rem;
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      border-radius: 999px;
+      z-index: 50;
+      margin: 0.5rem;
+    }
 
-    /* Main */
-    main.page{padding:2px}
-    .article{max-width:var(--content)}
-    section{padding:22px 22px;margin-bottom:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--page);box-shadow:var(--shadow)}
-    section h2{margin:0 0 12px;font-size:20px;line-height:1.35;font-weight:800}
-    section h3{margin:14px 0 6px;font-size:16px}
-    p,li{color:var(--text)}
-    ul{padding-left:18px}
-    code.kbd{padding:2px 6px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;background:#fff;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;color:#344}
+    /* Top dark bar */
+    .topbar {
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-    /* Footer */
-    footer.site{margin:34px 0 20px;color:var(--muted);text-align:center}
-    footer.site .links{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .topbar-brand {
+      font-size: 1.1rem;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
 
-    /* Back-to-top button */
-    .top{position:fixed;right:16px;bottom:16px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--border);background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.08);display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-weight:600}
-    .top:active{transform:translateY(1px)}
+    .topbar-menu {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
 
-    /* Print */
-    @media print{ header.site,nav.toc,.top{display:none!important} body{background:#fff;color:#000} section{break-inside:avoid-page;border-color:#ddd;box-shadow:none} }
+    .topbar-menu span {
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--nav-text);
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .page {
+      background: var(--page);
+      max-width: var(--max-width);
+      width: 100%;
+      padding: 1.7rem 1.1rem 2.4rem;
+      border-radius: 18px 18px 0 0;          
+      box-shadow: 0 -1px 0 rgba(0,0,0,0.03);
+    }
+
+    @media (min-width: 768px) {
+      main {
+        padding: 2.2rem 1.5rem 3rem;
+      }
+      .page {
+        padding: 2.2rem 2.2rem 2.8rem;
+      }
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin: 0 0 0.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .underline {
+      width: 120px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .meta strong {
+      font-weight: 600;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.25rem 0;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin: 1.4rem 0 0.4rem;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      margin: 1rem 0 0.3rem;
+    }
+
+    p {
+      margin: 0 0 0.6rem;
+      font-size: 0.94rem;
+    }
+
+    ul {
+      margin: 0.25rem 0 0.7rem 1.2rem;
+      padding: 0;
+      font-size: 0.94rem;
+    }
+
+    li + li {
+      margin-top: 0.18rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .toc {
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .toc-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: #1D4ED8;
+    }
+
+    .toc a:hover,
+    .toc a:focus-visible {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <header class="site" aria-label="Site header">
-    <div class="site__inner">
-      <div class="brand" aria-label="Brand"><div class="brand__name">Axcended</div></div>
+  <a href="#content" class="skip-link">Skip to main content</a>
+
+  <!-- Dark header bar -->
+  <header class="topbar">
+    <div class="topbar-brand">AXCENDED</div>
+    <div class="topbar-menu" aria-hidden="true">
+      <span></span><span></span><span></span>
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="hero card">
+  <main>
+    <article class="page" id="content">
       <h1>Community Guidelines</h1>
-      <div class="meta">
-        <span class="badge">Effective: <time datetime="2025-09-23">September 23, 2025</time></span>
-        <span class="badge">Last updated: September 23, 2025</span>
+      <div class="underline" aria-hidden="true"></div>
+
+      <p class="meta">
+        Effective date: <strong>November 21, 2025</strong><br />
+        Last updated: <strong>November 21, 2025</strong>
+      </p>
+
+      <p>
+        Axcended is a space for learning, mentorship and growth. These Community
+        Guidelines explain what is expected from everyone who uses the Axcended
+        app and website, including students, tutors and mentors. They apply to
+        all content and behaviour on Axcended, such as profiles, chat,
+        comments, games, classes and group activities.
+      </p>
+
+      <p class="muted">
+        Please read these guidelines carefully. By using Axcended, you agree to
+        follow them in addition to our Terms of Use and Privacy Policy.
+      </p>
+
+      <hr />
+
+      <div class="toc" aria-label="Table of contents">
+        <div class="toc-title">Contents</div>
+        <ol>
+          <li><a href="#purpose">1. Purpose of these guidelines</a></li>
+          <li><a href="#values">2. Our core values</a></li>
+          <li><a href="#content-rules">3. Content rules</a></li>
+          <li><a href="#behaviour">4. Behaviour and conduct</a></li>
+          <li><a href="#multiplayer">5. Multiplayer, games and chat</a></li>
+          <li><a href="#safety">6. Safety tools and reporting</a></li>
+          <li><a href="#account-actions">7. Account actions and consequences</a></li>
+          <li><a href="#appeals">8. Appeals and feedback</a></li>
+          <li><a href="#changes">9. Changes to these guidelines</a></li>
+          <li><a href="#contact">10. Contact us</a></li>
+        </ol>
       </div>
-      <p class="note">Axcended is a place to <strong>learn, play, and level up</strong>. These rules keep everyone safe and respected. They apply to all content and behavior on the Axcended app, including profiles, messages, posts, game names, and multiplayer sessions.</p>
-    </div>
 
-    <div class="grid">
-      <!-- TOC -->
-      <nav class="toc card" aria-label="Table of contents">
-        <h3>On this page</h3>
-        <a href="#principles">1. Principles</a>
-        <a href="#safety-tools">2. Safety tools & moderation</a>
-        <a href="#prohibited">3. Prohibited content</a>
-        <a href="#conduct">4. Conduct in multiplayer</a>
-        <a href="#account-controls">5. Account controls (deactivate/delete)</a>
-        <a href="#enforcement">6. Enforcement ladder</a>
-        <a href="#appeals">7. Appeals & contact</a>
-        <a href="#changes">8. Changes to these guidelines</a>
-      </nav>
+      <hr />
 
-      <!-- Main content -->
-      <main class="page" id="main">
-        <article class="article">
-          <section id="principles">
-            <h2>1. Principles</h2>
-            <ul>
-              <li><strong>Respect</strong> people’s time, attention, and identity. No harassment or discrimination.</li>
-              <li><strong>Safety first</strong> — content must be appropriate for a general audience. Sexual content and exploitation are strictly prohibited.</li>
-              <li><strong>Play fair</strong> — no cheating, exploiting bugs, or using bots to gain advantage.</li>
-              <li><strong>Learn together</strong> — keep contributions helpful, accurate, and constructive.</li>
-            </ul>
-          </section>
+      <!-- 1. Purpose -->
+      <section id="purpose">
+        <h2>1. Purpose of these guidelines</h2>
+        <p>
+          The goal of these guidelines is to keep Axcended:
+        </p>
+        <ul>
+          <li><strong>Safe</strong> for students of different ages and backgrounds.</li>
+          <li><strong>Focused on learning</strong> while still allowing fun and play.</li>
+          <li><strong>Respectful</strong> so everyone feels welcome and valued.</li>
+        </ul>
+        <p>
+          If you see something that breaks these rules, please use the reporting
+          tools in the app or contact us using the details at the end of this
+          page.
+        </p>
+      </section>
 
-          <section id="safety-tools">
-            <h2>2. Safety tools & moderation</h2>
-            <p>We use a combination of <strong>automated filters</strong> and <strong>human review</strong> to keep Axcended safe:</p>
-            <ul>
-              <li><strong>Image safety</strong>: automated detection for nudity/sexual content; suspected violations are blocked or queued for review.</li>
-              <li><strong>Text safety</strong>: filters for hate speech, harassment, threats, and slurs; repeated or severe violations can trigger account actions.</li>
-              <li><strong>User controls</strong>: block/mute users, report content or players, and limit who can contact you.</li>
-              <li><strong>Rate limits</strong>: posting and messaging may be rate‑limited to reduce spam and abuse.</li>
-              <li><strong>Review</strong>: moderators may remove content, issue warnings, or restrict accounts when rules are broken.</li>
-            </ul>
-            <p class="note">Filters are not perfect. If something slips through, please report it. If you believe your content was removed in error, you can appeal (see below).</p>
-          </section>
+      <!-- 2. Values -->
+      <section id="values">
+        <h2>2. Our core values</h2>
+        <p>We built Axcended around a few simple principles:</p>
+        <ul>
+          <li><strong>Respect</strong> – treat others the way you would want to be treated in a real classroom or mentorship session.</li>
+          <li><strong>Growth</strong> – use the platform to improve your skills, understanding and opportunities.</li>
+          <li><strong>Honesty</strong> – be truthful about your identity, work and achievements; do not misuse the platform to cheat.</li>
+          <li><strong>Safety</strong> – help protect yourself and others by following these rules and using the safety tools available.</li>
+        </ul>
+      </section>
 
-          <section id="prohibited">
-            <h2>3. Prohibited content</h2>
-            <ul>
-              <li><strong>Nudity & sexual content</strong>: no nudity, sexual acts, sexualized minors, fetish content, or sexually suggestive imagery. Any material involving minors is banned and may be reported to authorities.</li>
-              <li><strong>Hate speech & harassment</strong>: no slurs, dehumanizing language, or attacks based on protected characteristics (e.g., race, ethnicity, nationality, religion, gender, sexual orientation, disability). No bullying, threats, stalking, or doxxing.</li>
-              <li><strong>Violence & criminal activity</strong>: no threats of violence, incitement, or praise of violent or criminal acts; no promotion of dangerous organizations.</li>
-              <li><strong>Self‑harm & dangerous behavior</strong>: no content that promotes or instructs self‑harm, suicide, or dangerous activities.</li>
-              <li><strong>Illegal content & goods</strong>: no solicitation or distribution of illegal goods or services.</li>
-              <li><strong>Privacy violations</strong>: no posting of personal data or images without consent; no impersonation or misrepresentation.</li>
-              <li><strong>Spam & scams</strong>: no deceptive schemes, impersonation for fraud, or repetitive spammy content.</li>
-              <li><strong>Copyright & trademarks</strong>: share only content you own or have rights to use. Honor takedown requests where required by law.</li>
-            </ul>
-          </section>
+      <!-- 3. Content rules -->
+      <section id="content-rules">
+        <h2>3. Content rules</h2>
+        <p>
+          The following types of content are not allowed on Axcended. This
+          applies to profile names, bios, messages, uploaded files, images,
+          game names and any other content:
+        </p>
 
-          <section id="conduct">
-            <h2>4. Conduct in multiplayer</h2>
-            <ul>
-              <li><strong>Fair play</strong>: do not cheat, exploit bugs, or use unauthorized automation. Respect the <em>turn timer</em> and results.</li>
-              <li><strong>Respectful communication</strong>: no harassment in chat or voice; keep team names and icons appropriate.</li>
-              <li><strong>Clean content</strong>: team icons, usernames, and uploads must follow these guidelines (no nudity, hate symbols, or offensive imagery).</li>
-              <li><strong>Reporting</strong>: you can report users or sessions that violate the rules. Repeated reports may lead to temporary or permanent restrictions after review.</li>
-            </ul>
-          </section>
+        <h3>3.1 No nudity or sexual content</h3>
+        <ul>
+          <li>No nudity or sexual acts.</li>
+          <li>No sexualised content involving minors under any circumstances.</li>
+          <li>No sexually explicit, suggestive or fetish content.</li>
+        </ul>
 
-          <section id="account-controls">
-            <h2>5. Account controls (deactivate/delete)</h2>
-            <ul>
-              <li><strong>Deactivate</strong>: in Settings you can temporarily deactivate your account. Your profile becomes hidden and you can’t post or play until you reactivate.</li>
-              <li><strong>Delete</strong>: you can delete your account in Settings → <em>Delete account</em> (or via our web form). Deletion removes your sign‑in and begins deletion of associated content, subject to legal retention obligations.</li>
-              <li><strong>Access to rules</strong>: the Guidelines and Privacy Policy are always available in‑app and on our website.</li>
-            </ul>
-          </section>
+        <h3>3.2 No hate or harassment</h3>
+        <ul>
+          <li>No slurs, insults or attacks based on race, ethnicity, nationality, religion, gender, sexual orientation, disability or any similar characteristic.</li>
+          <li>No bullying, targeted harassment, threats or repeated unwanted contact.</li>
+          <li>No doxxing, stalking or sharing someone’s private information without permission.</li>
+        </ul>
 
-          <section id="enforcement">
-            <h2>6. Enforcement ladder</h2>
-            <p>We apply actions proportionally, considering context and history:</p>
-            <ul>
-              <li><strong>Content actions</strong>: removal of violating content, limited visibility, or age‑gating where appropriate.</li>
-              <li><strong>Account actions</strong> (progressive): warning → temporary restrictions (e.g., posting or multiplayer ban) → temporary account suspension → <strong>permanent ban</strong> for severe or repeated violations.</li>
-              <li><strong>Suggested durations</strong> (guidance, may vary by severity): 24 hours → 7 days → 30 days → permanent.</li>
-              <li><strong>Zero‑tolerance</strong>: sexual content involving minors, credible threats, or egregious hate/violence may result in immediate permanent ban and reports to authorities when required.</li>
-            </ul>
-          </section>
+        <h3>3.3 No violence or illegal activity</h3>
+        <ul>
+          <li>No threats of violence or encouragement of self-harm, suicide or dangerous activities.</li>
+          <li>No praise or promotion of violent acts, criminal activity or dangerous organisations.</li>
+          <li>No sharing of illegal content or instructions for illegal activities.</li>
+        </ul>
 
-          <section id="appeals">
-            <h2>7. Appeals & contact</h2>
-            <p>If you believe we made a mistake, you may appeal a moderation decision by contacting us. Include your username, the content URL or description, and why you believe the decision should be reversed.</p>
-            <p>Contact: <a href="mailto:mmcdarlington@gmail.com">mmcdarlington@gmail.com</a></p>
-          </section>
+        <h3>3.4 No spam, scams or misrepresentation</h3>
+        <ul>
+          <li>No spamming messages, links or repeated irrelevant content.</li>
+          <li>No phishing, scams or attempts to trick users into giving money or personal information.</li>
+          <li>No impersonation of another person, tutor, organisation or Axcended staff.</li>
+        </ul>
 
-          <section id="changes">
-            <h2>8. Changes to these guidelines</h2>
-            <p>We may update these rules to reflect new features, safety practices, or legal requirements. We will post updates here and revise the effective date above.</p>
-            <p>For how we collect and use data, see our <a href="/privacy.html">Privacy Policy</a>.</p>
-          </section>
-        </article>
-      </main>
-    </div>
+        <h3>3.5 Intellectual property and academic honesty</h3>
+        <ul>
+          <li>Share only content that you own or have permission to use.</li>
+          <li>Do not upload full copyrighted books, exam papers or materials that you are not allowed to distribute.</li>
+          <li>Use help from Axcended to learn, not to misrepresent work as your own in formal assessments.</li>
+        </ul>
+      </section>
 
-    <footer class="site" aria-label="Site footer">
-      <div>© 2025 Axcended. All rights reserved.</div>
-      <div class="links">
-        <a href="#principles">Back to top</a>
-      </div>
-    </footer>
-  </div>
+      <!-- 4. Behaviour -->
+      <section id="behaviour">
+        <h2>4. Behaviour and conduct</h2>
+        <p>
+          In all classes, mentoring sessions, messages and groups, we expect:
+        </p>
+        <ul>
+          <li><strong>Professionalism from tutors and mentors</strong> – communicate clearly, show up for scheduled sessions and maintain healthy boundaries with students.</li>
+          <li><strong>Respect from students</strong> – arrive prepared, engage honestly, and follow reasonable rules set by tutors.</li>
+          <li><strong>No discrimination</strong> – treat each other fairly, regardless of background or ability.</li>
+          <li><strong>No abuse of tools</strong> – do not misuse reporting, blocking or in-app features to target or harass others.</li>
+        </ul>
+      </section>
 
-  <a class="top" href="#main" aria-label="Back to top">Top</a>
+      <!-- 5. Multiplayer -->
+      <section id="multiplayer">
+        <h2>5. Multiplayer, games and chat</h2>
+        <p>
+          Many Axcended features involve games, challenges and multiplayer
+          interactions. To keep these fun and fair:
+        </p>
+        <ul>
+          <li><strong>Play fairly</strong> – do not cheat, exploit bugs or use unauthorised tools or bots.</li>
+          <li><strong>Use clean names and icons</strong> – team names, avatars and game titles must follow the content rules above.</li>
+          <li><strong>Keep chat respectful</strong> – avoid trash talk that crosses into harassment, insults or slurs.</li>
+          <li><strong>Follow session rules</strong> – respect any time limits, turns, or formats set by the game or host.</li>
+        </ul>
+      </section>
 
-  <script>
-    // Lightweight scrollspy: highlight current section in the TOC
-    (function(){
-      const links = Array.from(document.querySelectorAll('.toc a'));
-      const map = new Map(links.map(a => [a.getAttribute('href'), a]));
-      const obs = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{
-          if(e.isIntersecting){
-            links.forEach(l=>l.classList.remove('active'));
-            const id = '#' + e.target.id;
-            const link = map.get(id);
-            if(link){ link.classList.add('active'); }
-          }
-        });
-      },{rootMargin:'-55% 0px -40% 0px', threshold:[0,1]});
-      document.querySelectorAll('section[id]').forEach(sec=>obs.observe(sec));
-    })();
-  </script>
+      <!-- 6. Safety -->
+      <section id="safety">
+        <h2>6. Safety tools and reporting</h2>
+        <p>
+          Axcended uses a mix of automated systems and human review to help
+          keep the community safe, but we also rely on your help.
+        </p>
+        <ul>
+          <li>You can block or mute users who make you feel uncomfortable.</li>
+          <li>You can report content, users or sessions that break these rules.</li>
+          <li>We may temporarily limit some features to reduce spam or abuse.</li>
+          <li>Moderators may review reports and take action on accounts or content.</li>
+        </ul>
+        <p class="muted">
+          If you ever feel unsafe or experience serious threats, please also
+          seek help from trusted adults, your school, or local authorities where
+          appropriate.
+        </p>
+      </section>
+
+      <!-- 7. Account actions -->
+      <section id="account-actions">
+        <h2>7. Account actions and consequences</h2>
+        <p>
+          When someone breaks these guidelines, we may take action on their
+          content or account. The response depends on the severity and whether
+          it is a repeat issue. Possible actions include:
+        </p>
+        <ul>
+          <li>Warnings or educational messages.</li>
+          <li>Removal or hiding of specific content.</li>
+          <li>Temporary restrictions (for example, on posting, messaging or joining multiplayer).</li>
+          <li>Temporary suspension of the account.</li>
+          <li>Permanent ban in serious or repeated cases.</li>
+        </ul>
+        <p>
+          Serious violations such as sexual content involving minors, credible
+          threats, or severe hate and violence may result in immediate removal
+          and, where required, reports to relevant authorities.
+        </p>
+      </section>
+
+      <!-- 8. Appeals -->
+      <section id="appeals">
+        <h2>8. Appeals and feedback</h2>
+        <p>
+          If your content is removed or your account is restricted and you
+          believe this was a mistake, you can contact us to request a review.
+          When you do:
+        </p>
+        <ul>
+          <li>Include your Axcended username or the email linked to your account.</li>
+          <li>Explain which decision you are appealing (for example content removal or suspension).</li>
+          <li>Share any context that might help us understand what happened.</li>
+        </ul>
+        <p>
+          We will review your request and respond as soon as we reasonably can.
+        </p>
+      </section>
+
+      <!-- 9. Changes -->
+      <section id="changes">
+        <h2>9. Changes to these guidelines</h2>
+        <p>
+          As Axcended grows and we add new features, we may update these
+          Community Guidelines. When we make changes, we will update the “Last
+          updated” date at the top of this page. In some cases, we may also
+          highlight important changes inside the app.
+        </p>
+        <p>
+          We encourage you to review these guidelines from time to time so you
+          understand how we expect our community to behave.
+        </p>
+      </section>
+
+      <!-- 10. Contact -->
+      <section id="contact">
+        <h2>10. Contact us</h2>
+        <p>
+          If you have questions about these Community Guidelines, need help
+          with a safety concern, or want to send feedback, you can contact us at:
+        </p>
+        <p>
+          Email: <a href="mailto:axcended1@gmail.com">axcended1@gmail.com</a>
+        </p>
+        <p class="muted">
+          For how we collect, use and protect personal information, please read
+          our <a href="/privacy.html">Privacy Policy</a>.
+        </p>
+      </section>
+    </article>
+  </main>
 </body>
 </html>
+
